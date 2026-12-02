@@ -1,9 +1,12 @@
-/* Сторінка «Екскурсії»: фільтр анонсів за темою.
+/* Спільний фільтр карток за темою (сторінки «Екскурсії» і «Звіти»).
    Тема зберігається в адресі (?tema=istoriia), тож посиланнями з головної
-   можна відкрити сторінку одразу з потрібним фільтром. */
+   можна відкрити сторінку одразу з потрібним фільтром.
+   Налаштування — атрибути списку #filter-list:
+     data-nouns="екскурсія,екскурсії,екскурсій"  форми слова для 1, 2–4, 5+
+     data-all="Показано всі екскурсії"           текст, коли вибрано всі теми */
 (function () {
   var filter = document.getElementById("topic-filter");
-  var list = document.getElementById("excursion-list");
+  var list = document.getElementById("filter-list");
   var empty = document.getElementById("filter-empty");
   var results = document.getElementById("results");
   if (!filter || !list) return;
@@ -11,11 +14,14 @@
   var cards = Array.prototype.slice.call(list.querySelectorAll("[data-tema]"));
   var buttons = Array.prototype.slice.call(filter.querySelectorAll("button[data-filter]"));
 
+  var nouns = (list.dataset.nouns || "екскурсія,екскурсії,екскурсій").split(",");
+  var allText = list.dataset.all || "Показано всі екскурсії";
+
   function plural(n) {
     var m10 = n % 10, m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return "екскурсія";
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "екскурсії";
-    return "екскурсій";
+    if (m10 === 1 && m100 !== 11) return nouns[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return nouns[1];
+    return nouns[2];
   }
 
   /* Кількість анонсів біля кожної теми */
@@ -50,7 +56,7 @@
     empty.hidden = shown !== 0;
     list.hidden = shown === 0;
     results.textContent = key === "all"
-      ? "Показано всі екскурсії: " + shown
+      ? allText + ": " + shown
       : "Тема «" + label + "»: " + shown + " " + plural(shown);
 
     if (updateUrl && window.history && history.replaceState) {

@@ -349,10 +349,10 @@ p { margin: 0 0 var(--space-4); }
   border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 .report-meta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); margin: 0; }
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin: 0; }
 .stats div { border-left: 3px solid var(--sun); padding-left: var(--space-2); }
 .stats dt { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
-.stats dd { margin: 0; font: 700 22px/28px var(--font-head); }
+.stats dd { margin: 0; font: 700 22px/28px var(--font-head); white-space: nowrap; }
 
 /* ---------- Місця для фото й відео ---------- */
 .ph {
@@ -550,3 +550,16 @@ p { margin: 0 0 var(--space-4); }
 @media (max-width: 480px) { .confirm-summary div { grid-template-columns: 1fr; gap: 0; } }
 .steps { margin: 0; padding-left: 1.2em; }
 .steps li { margin-bottom: var(--space-2); }
+
+/* ---------- Сторінка «Звіти» ---------- */
+.report-card h2 a { color: var(--ink); text-decoration: none; }
+.report-card h2 a:hover { color: var(--brand); text-decoration: underline; }
+.report-card p { margin: 0; }
+.report-card .media-count { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.totals {
+  display: flex; flex-wrap: wrap; gap: var(--space-6);
+  margin: var(--space-6) 0 0; padding: 0;
+}
+.totals div { border-left: 3px solid var(--sun); padding-left: var(--space-3); }
+.totals dt { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.totals dd { margin: 0; font: 700 28px/34px var(--font-head); }

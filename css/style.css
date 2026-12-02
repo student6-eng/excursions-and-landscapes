@@ -513,7 +513,8 @@ p { margin: 0 0 var(--space-4); }
 .field { display: grid; gap: var(--space-1); }
 .field label { font: 700 14px/20px var(--font-body); }
 .field .hint { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
-.field input {
+.field input,
+.field textarea {
   width: 100%;
   min-height: 44px;
   padding: 10px 12px;
@@ -523,8 +524,9 @@ p { margin: 0 0 var(--space-4); }
   border: 1px solid var(--ink-muted);
   border-radius: var(--radius-md);
 }
-.field input:hover { border-color: var(--ink); }
-.field input[aria-invalid="true"] { border: 2px solid var(--danger); }
+.field input:hover, .field textarea:hover { border-color: var(--ink); }
+.field textarea { min-height: 140px; resize: vertical; }
+.field :is(input, textarea)[aria-invalid="true"] { border: 2px solid var(--danger); }
 .field-error {
   font-size: 14px; line-height: 20px; font-weight: 700; color: var(--danger);
 }
@@ -563,3 +565,69 @@ p { margin: 0 0 var(--space-4); }
 .totals div { border-left: 3px solid var(--sun); padding-left: var(--space-3); }
 .totals dt { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
 .totals dd { margin: 0; font: 700 28px/34px var(--font-head); }
+
+/* =========================================================
+   Сторінка звіту: галерея, перегляд фото, відгуки
+   ========================================================= */
+.report-layout { display: grid; gap: var(--space-12); }
+.report-section h2 { margin-bottom: var(--space-6); }
+
+.report-video { margin: 0 0 var(--space-6); max-width: 880px; }
+.report-video .ph, .report-video video { aspect-ratio: 16 / 9; width: 100%; border-radius: var(--radius-lg); background: var(--tint); }
+.report-video figcaption { margin-top: var(--space-2); }
+.ph-center {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  padding: var(--space-4); color: var(--ink); font-weight: 700;
+}
+
+.photo-wall { display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+@media (min-width: 720px) { .photo-wall { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+.photo-wall figure { margin: 0; }
+.photo-wall figcaption { margin-top: var(--space-2); }
+.photo-open {
+  display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  background: none; border-radius: var(--radius-lg);
+}
+.photo-open .ph, .photo-open img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; border-radius: var(--radius-lg); }
+.photo-open:hover .ph, .photo-open:hover img { filter: brightness(1.05); outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* Перегляд фото на весь екран */
+.lightbox {
+  width: min(960px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0; border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  background: var(--surface-raised); color: var(--ink);
+}
+.lightbox::backdrop { background: rgb(10 18 32 / 0.75); }
+.lightbox-inner { display: grid; gap: var(--space-3); padding: var(--space-4); }
+.lightbox-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.lightbox figure { margin: 0; }
+.lightbox .ph, .lightbox img { aspect-ratio: 4 / 3; width: 100%; max-height: calc(100vh - 220px); object-fit: contain; border-radius: var(--radius-md); }
+.lightbox figcaption { margin-top: var(--space-2); font-size: 14px; line-height: 20px; }
+.lightbox-nav { display: flex; justify-content: space-between; gap: var(--space-3); }
+
+/* Відгуки */
+.reviews { display: grid; gap: var(--space-4); margin-bottom: var(--space-8); }
+.review {
+  margin: 0; padding: var(--space-6);
+  background: var(--surface-raised); border: 1px solid var(--hairline);
+  border-left: 4px solid var(--sun); border-radius: var(--radius-md);
+}
+.review p { font-family: var(--font-head); font-size: 18px; line-height: 28px; margin: 0 0 var(--space-3); }
+.review footer { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.review cite { font-style: normal; font-weight: 700; color: var(--ink); }
+.reviews-none { color: var(--ink-muted); margin-bottom: var(--space-8); }
+
+.review-form-wrap { max-width: 640px; }
+.check { display: flex; gap: var(--space-3); align-items: flex-start; }
+.check input { width: 22px; height: 22px; margin: 2px 0 0; flex: none; accent-color: var(--brand); }
+.check label { font-weight: 400; font-size: 14px; line-height: 20px; }
+.counter { font-size: 13px; line-height: 18px; color: var(--ink-muted); text-align: right; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.success {
+  border: 1px solid var(--forest); border-left-width: 4px; border-radius: var(--radius-md);
+  background: var(--surface-raised); padding: var(--space-6);
+}
+.success h3 { margin-bottom: var(--space-2); }
+.success p { margin: 0; }
+.review-form-wrap .form .btn { width: auto; justify-self: start; }

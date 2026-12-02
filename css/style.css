@@ -397,8 +397,8 @@ p { margin: 0 0 var(--space-4); }
 .article-card { padding: 0; overflow: hidden; gap: 0; }
 .article-card .ph { aspect-ratio: 3 / 2; border-radius: 0; }
 .article-body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
-.article-body h3 a { color: var(--ink); text-decoration: none; }
-.article-body h3 a:hover { color: var(--brand); text-decoration: underline; }
+.article-body :is(h2, h3) a { color: var(--ink); text-decoration: none; }
+.article-body :is(h2, h3) a:hover { color: var(--brand); text-decoration: underline; }
 .article-body p { margin: 0; }
 
 /* ---------- «Чи знаєте ви?» ---------- */
@@ -631,3 +631,31 @@ p { margin: 0 0 var(--space-4); }
 .success h3 { margin-bottom: var(--space-2); }
 .success p { margin: 0; }
 .review-form-wrap .form .btn { width: auto; justify-self: start; }
+
+/* ---------- Сторінка «Краєзнавство» ---------- */
+.article-meta { font-size: 13px; line-height: 18px; color: var(--ink-muted); margin-top: auto; padding-top: var(--space-2); }
+@media (min-width: 800px) {
+  .article-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .article-featured .ph { aspect-ratio: auto; min-height: 280px; }
+  .article-featured .article-body { padding: var(--space-8); justify-content: center; }
+  .article-featured h2 { font-size: 28px; line-height: 34px; }
+}
+.facts-grid { display: grid; gap: var(--space-6); }
+.facts-more { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.fact-paper {
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-top: 4px solid var(--sun);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  margin: 0;
+}
+.fact-paper p { font-family: var(--font-head); font-size: 17px; line-height: 26px; margin: 0 0 var(--space-3); }
+.fact-paper footer { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.cta-band {
+  display: grid; gap: var(--space-4); align-items: center;
+  border: 1px solid var(--hairline); border-radius: var(--radius-md);
+  background: var(--surface-raised); padding: var(--space-8);
+}
+@media (min-width: 800px) { .cta-band { grid-template-columns: 1fr auto; } }
+.cta-band p { margin: var(--space-2) 0 0; color: var(--ink-muted); }

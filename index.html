@@ -1,460 +1,573 @@
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Екскурсії та краєзнавство — авторські екскурсії Україною</title>
-  <meta name="description" content="Авторські екскурсії по всій Україні: анонси й запис, звіти з фото та відео, краєзнавчі статті й цікаві факти.">
-  <meta name="theme-color" content="#1f4f8f">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <script>
-    /* Застосовуємо збережену тему до першого малювання, щоб не блимало */
-    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Екскурсії та краєзнавство</title>
+<meta name="description" content="Сайт екскурсій та краєзнавства: анонси піших і тематичних екскурсій з записом, краєзнавчі статті, ідеї майбутніх поїздок. Найближча екскурсія про Григорія Сковороду в Харкові.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+/* Layout: one fluid column site, hash-routed views, paper-and-brick palette from the design system. */
+:root{
+  --bg:#f7f1e5; --bg2:#efe6d3; --raised:#fffaf0; --tint:#e3d3b0;
+  --ink:#2a2118; --muted:#5e5142; --hair:#cdbfa6;
+  --brand:#8f3b22; --on-brand:#fffaf0; --ochre:#c8902f; --on-ochre:#2a2118;
+  --forest:#35553f; --danger:#a3281f; --focus:#2b5d8a;
+  --serif:"PT Serif",Georgia,"Times New Roman",serif;
+  --sans:"PT Sans",system-ui,"Segoe UI",Arial,sans-serif;
+  --r-sm:2px; --r-md:4px; --r-lg:8px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1e1913; --bg2:#28211a; --raised:#2f271f; --tint:#3a3023;
+    --ink:#f1e8d8; --muted:#c2b5a0; --hair:#4a3f33;
+    --brand:#e0916f; --on-brand:#1e1913; --ochre:#d9a64a; --on-ochre:#1e1913;
+    --forest:#8fbf9a; --danger:#f08a7e; --focus:#8fb9e3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1e1913; --bg2:#28211a; --raised:#2f271f; --tint:#3a3023;
+  --ink:#f1e8d8; --muted:#c2b5a0; --hair:#4a3f33;
+  --brand:#e0916f; --on-brand:#1e1913; --ochre:#d9a64a; --on-ochre:#1e1913;
+  --forest:#8fbf9a; --danger:#f08a7e; --focus:#8fb9e3; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:26px;margin:0}
+a{color:var(--brand)}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.2}
+h3{font-size:19px;line-height:26px}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:48px}
+.band--alt{background:var(--bg2)}
+.kicker{font-size:13px;line-height:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand)}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:20px}
+.caption{font-size:13px;line-height:18px;letter-spacing:.02em;color:var(--muted);margin-top:4px}
+
+/* header */
+.site-head{background:var(--raised);border-bottom:1px solid var(--hair)}
+.site-head .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:12px}
+.brandmark{font-family:var(--serif);font-weight:700;font-size:22px;line-height:28px;color:var(--ink);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a[aria-current="page"]{color:var(--brand);text-decoration:underline;text-underline-offset:6px}
+.theme-btn{font:700 14px var(--sans);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:var(--r-md);min-height:44px;padding:0 14px;cursor:pointer}
+
+/* controls */
+.btn{display:inline-block;font:700 14px/20px var(--sans);padding:12px 20px;border-radius:var(--r-md);border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{color:var(--on-brand);filter:brightness(1.08)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn--ghost:hover{color:var(--ink);background:var(--bg2);filter:none}
+.btn[disabled],.btn[aria-disabled="true"]{background:transparent;color:var(--muted);border-color:var(--muted);cursor:default;filter:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.badge{display:inline-block;font-size:13px;line-height:18px;font-weight:700;padding:1px 8px;border-radius:var(--r-sm);border:1px solid currentColor;color:var(--forest)}
+.badge--no{color:var(--danger)}
+.badge--done{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 14px/20px var(--sans);color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:var(--r-md);padding:8px 16px;min-height:44px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* date block */
+.date{background:var(--ochre);color:var(--on-ochre);border-radius:var(--r-sm);text-align:center;padding:8px 12px;min-width:68px;flex:0 0 auto}
+.date b{display:block;font-family:var(--serif);font-size:32px;line-height:36px}
+.date span{display:block;font-size:13px;line-height:18px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+/* cards */
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.card{background:var(--raised);border:1px solid var(--hair);border-radius:var(--r-md);padding:24px;min-width:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--brand);text-decoration:underline}
+.card-top{display:flex;gap:16px;align-items:flex-start}
+.card-top>div:last-child{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
+.details{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;font-size:14px;line-height:20px;margin:0}
+.details dt{color:var(--muted)}
+.details dd{margin:0}
+.sep{border:0;border-top:1px solid var(--hair);margin:16px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:24px}
+
+/* media placeholders */
+.media{background:var(--tint);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;position:relative;max-width:100%}
+.r43{aspect-ratio:4/3}.r169{aspect-ratio:16/9}.r11{aspect-ratio:1/1}
+.play{width:60px;height:60px;border-radius:50%;background:var(--brand);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";border-left:18px solid var(--on-brand);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.dur{position:absolute;right:8px;bottom:8px;background:var(--raised);color:var(--ink);padding:0 8px;border-radius:var(--r-sm);font-weight:700}
+figure{margin:0}
+.r34{aspect-ratio:3/4}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.stop{display:flex;flex-wrap:wrap;gap:20px}
+.stop-img{flex:0 0 180px;max-width:100%}
+.stop .stack{flex:1 1 240px;gap:6px}
+.quiz{margin:0 0 24px;padding-left:24px;display:grid;gap:10px}
+
+/* hero */
+.hero-band{position:relative;overflow:hidden}
+.hero-band .wrap{position:relative;z-index:1}
+.map-bg{position:absolute;right:max(-60px,-4vw);top:50%;transform:translateY(-50%);width:min(980px,135%);height:auto;z-index:0;pointer-events:none}
+.map-bg path{fill:var(--tint);stroke:var(--hair);stroke-width:.5;stroke-linejoin:round}
+.hero-band .media{outline:1px solid var(--hair)}
+.hero{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.lead{font-family:var(--serif);font-style:italic;font-size:19px;line-height:28px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.fact{background:var(--ochre);color:var(--on-ochre);border-radius:var(--r-md);padding:24px}
+.fact .kicker{color:var(--on-ochre)}
+.fact p.q{font-family:var(--serif);font-size:20px;line-height:30px;margin:8px 0}
+.fact .caption{color:var(--on-ochre);margin:0}
+.quote{margin:0;padding:8px 0 8px 24px;border-left:1px solid var(--hair);font-family:var(--serif);font-style:italic;font-size:19px;line-height:28px}
+.stats{display:flex;flex-wrap:wrap;gap:16px 48px;padding-block:20px;border-block:1px solid var(--hair)}
+.stats dt{font-size:14px;line-height:20px;color:var(--muted)}
+.stats dd{margin:0;font-family:var(--serif);font-size:32px;line-height:38px;font-weight:700}
+.article{max-width:680px}
+.article p+p{margin-top:16px}
+.article h2{margin-top:32px;margin-bottom:8px;font-size:24px}
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.split>.main{flex:999 1 520px;min-width:0}
+.split>aside{flex:1 1 280px;min-width:0}
+.crumbs{font-size:14px;line-height:20px;margin-bottom:24px}
+.list-link{display:block;color:var(--ink);text-decoration:none;padding:16px 0;border-top:1px solid var(--hair)}
+.list-link:last-child{border-bottom:1px solid var(--hair)}
+.list-link strong{font-family:var(--serif);font-size:19px;line-height:26px;display:block}
+.list-link:hover strong{color:var(--brand);text-decoration:underline}
+
+/* form */
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:14px;line-height:20px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+input{font:16px var(--sans);min-height:44px;padding:0 12px;border:2px solid var(--muted);border-radius:var(--r-md);background:var(--raised);color:var(--ink);width:100%}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.err{color:var(--danger);font-size:13px;line-height:18px;font-weight:400}
+
+footer.site-foot{background:var(--bg2);border-top:1px solid var(--hair);padding-block:32px;font-size:14px;line-height:22px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 48px}
+.copy{font:inherit;color:var(--brand);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:24px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Перейти до змісту</a>
 
-  <!-- ДЕМО: прибрати, коли гід додасть справжні матеріали -->
-  <div class="demo-note">
-    <div class="container">Прототип: назви, дати й цифри на сторінці є прикладами, гід замінить їх своїми.</div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brandmark" href="#home">Екскурсії та краєзнавство</a>
+    <nav class="nav" aria-label="Основне меню">
+      <a href="#tours" data-nav="tours">Екскурсії</a>
+      <a href="#reports" data-nav="reports">Ідеї екскурсій</a>
+      <a href="#gallery" data-nav="gallery">Фото та відео</a>
+      <a href="#lore" data-nav="lore">Краєзнавство</a>
+      <button class="theme-btn" id="theme" type="button" aria-label="Змінити тему">Тема</button>
+    </nav>
   </div>
+</header>
 
-  <!-- ===================== ШАПКА ===================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="site-name" href="index.html">Екскурсії <span>та</span> краєзнавство</a>
+<main id="main">
 
-      <nav class="main-nav" id="main-nav" aria-label="Головне меню">
-        <ul>
-          <li><a href="index.html" aria-current="page">Головна</a></li>
-          <li><a href="excursions.html">Екскурсії</a></li>
-          <li><a href="reports.html">Звіти</a></li>
-          <li><a href="kraieznavstvo.html">Краєзнавство</a></li>
-        </ul>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Перемкнути тему оформлення">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">Меню</button>
+<!-- HOME -->
+<section data-view="home" hidden>
+  <div class="band hero-band"><svg class="map-bg" viewBox="0 0 239.4 159.5" aria-hidden="true" focusable="false"><path d="M134.0 5.5 L137.4 0.9 L141.4 1.9 L155.2 0.0 L163.7 11.3 L160.4 15.4 L161.5 21.6 L172.1 22.6 L176.8 31.2 L176.6 35.2 L193.5 42.2 L203.7 39.0 L211.9 48.4 L219.7 48.2 L239.3 54.7 L239.4 60.6 L234.0 71.0 L237.0 82.1 L234.9 88.7 L222.0 90.2 L215.1 95.8 L214.7 104.7 L204.1 106.3 L195.2 112.7 L182.8 113.8 L171.3 121.2 L172.0 131.9 L172.1 133.7 L178.6 138.5 L192.2 137.3 L189.6 144.4 L175.0 147.9 L157.0 159.5 L149.6 155.4 L152.5 146.0 L137.9 140.2 L140.3 136.3 L153.0 129.7 L151.0 127.3 L149.2 125.1 L128.5 120.0 L127.6 112.6 L115.3 115.0 L110.3 126.1 L100.0 140.8 L94.0 137.4 L87.7 140.6 L81.8 136.9 L85.1 134.8 L87.5 127.9 L91.1 121.5 L90.2 117.9 L93.0 116.3 L94.3 119.1 L102.1 119.7 L105.6 118.2 L103.1 116.2 L104.1 113.2 L99.4 108.1 L97.5 99.8 L92.7 96.5 L93.6 89.7 L87.6 84.3 L82.1 83.6 L72.3 77.4 L63.5 79.3 L60.3 82.3 L54.7 82.3 L51.4 87.0 L41.5 88.9 L37.0 92.0 L30.8 87.1 L22.3 87.0 L14.1 84.8 L8.3 89.1 L7.4 83.7 L0.0 78.3 L2.6 70.2 L6.3 65.0 L9.2 66.2 L5.8 57.2 L17.8 40.5 L24.4 38.2 L25.9 32.6 L19.2 15.1 L25.5 14.4 L32.8 8.9 L43.1 8.5 L56.6 10.1 L71.4 14.9 L81.9 15.3 L86.9 18.1 L91.9 14.7 L95.4 19.3 L107.4 18.4 L112.7 20.3 L113.5 10.2 L117.6 5.9 L129.1 4.7 L134.0 5.5Z"/></svg><div class="wrap hero">
+    <div class="stack">
+      <p class="kicker">Найближча екскурсія</p>
+      <h1 id="home-title"></h1>
+      <p class="lead" id="home-lead"></p>
+      <div style="display:flex;gap:16px;align-items:stretch">
+        <div class="date" id="home-date"></div>
+        <dl class="details" id="home-details" style="align-content:center"></dl>
       </div>
+      <div class="row"><a class="btn" href="#tour" data-tour="t1">Записатися</a><a class="btn btn--ghost" href="#tours">Усі екскурсії</a></div>
     </div>
-  </header>
+    <div id="home-hero-img"></div>
+  </div></div>
 
-  <main id="main">
+  <div class="band band--alt"><div class="wrap">
+    <div class="sec-head"><h2>Майбутні екскурсії</h2><a href="#tours">Усі анонси</a></div>
+    <div class="grid" id="home-tours"></div>
+  </div></div>
 
-    <!-- ===================== ГОЛОВНИЙ ЕКРАН + КАРТА ===================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <span class="kicker">Авторські екскурсії Україною</span>
-          <h1 class="display" id="hero-title">Екскурсії та краєзнавство</h1>
-          <p class="lead">Історія, архітектура, природа, містика, гастрономія й музеї: прогулянки з гідом містами й місцями всієї України та розповіді про них.</p>
+  <div class="band"><div class="wrap">
+    <div class="sec-head"><h2>Ідеї майбутніх екскурсій</h2><a href="#reports">Усі ідеї</a></div>
+    <div class="grid" id="home-reports"></div>
+  </div></div>
 
-          <!-- Найближча екскурсія -->
-          <article class="card card-featured" aria-labelledby="next-title">
-            <span class="label-next">Найближча екскурсія</span>
-            <div class="announce-top">
-              <div class="date-block" aria-hidden="true"><b>13</b><span>грудня</span></div>
-              <div>
-                <span class="kicker">Історія · Київ</span>
-                <h2 class="h3" id="next-title"><a href="excursion.html?id=kyiv-podil">Поділ: двори, крамниці й старі пристані</a></h2>
-              </div>
-            </div>
-            <p class="visually-hidden">Дата: 13 грудня, субота.</p>
-            <dl class="details small">
-              <div><dt>Стан</dt><dd><span class="badge badge-open">Є місця</span></dd></div>
-              <div><dt>Початок</dt><dd>субота, 11:00</dd></div>
-              <div><dt>Збір</dt><dd>Контрактова площа, біля фонтана «Самсон»</dd></div>
-              <div><dt>Тривалість</dt><dd>2 год 30 хв</dd></div>
-              <div><dt>Вартість</dt><dd>400 грн</dd></div>
-            </dl>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="excursion.html?id=kyiv-podil#zapys">Записатися</a>
-              <a class="btn btn-secondary" href="excursions.html">Усі екскурсії</a>
-            </div>
-          </article>
-        </div>
+  <div class="band band--alt"><div class="wrap">
+    <h2 style="margin-bottom:24px">Фото та відео</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px" id="home-gallery"></div>
+  </div></div>
 
-        <!-- Карта України: точки ведуть до екскурсій і звітів -->
-        <div class="map-wrap">
-          <svg class="ua-map" viewBox="-10 -10 640 430" role="group" aria-labelledby="map-title">
-            <title id="map-title">Карта місць екскурсій в Україні</title>
-            <defs>
-              <pattern id="mapDots" width="14" height="14" patternUnits="userSpaceOnUse">
-                <path d="M7 4 10 7 7 10 4 7Z" fill="var(--map-edge)" opacity=".35"/>
-              </pattern>
-            </defs>
-            <path class="land" d="M53.0 50.0 L79.5 30.0 L116.0 30.0 L149.1 35.0 L172.3 45.0 L198.8 45.0 L222.0 55.0 L241.9 55.0 L271.7 50.0 L284.9 60.0 L291.6 25.0 L308.1 20.0 L324.7 20.0 L344.6 10.0 L371.1 7.5 L397.6 30.0 L410.8 40.0 L404.2 65.0 L434.0 65.0 L444.0 95.0 L467.1 105.0 L487.0 110.0 L510.2 105.0 L530.1 127.5 L550.0 127.5 L569.9 132.5 L589.7 147.5 L601.3 145.0 L596.4 165.0 L586.4 185.0 L593.0 210.0 L586.4 232.5 L559.9 232.5 L540.0 247.5 L536.7 270.0 L516.8 270.0 L497.0 280.0 L473.8 290.0 L444.0 300.0 L430.7 315.0 L424.1 317.5 L437.3 345.0 L447.3 360.0 L467.1 352.5 L483.7 355.0 L477.1 372.5 L457.2 375.0 L434.0 382.5 L414.1 397.5 L397.6 405.0 L381.0 397.5 L384.3 380.0 L377.7 365.0 L347.9 357.5 L361.1 345.0 L384.3 330.0 L387.6 315.0 L371.1 320.0 L347.9 320.0 L328.0 310.0 L314.7 295.0 L291.6 300.0 L281.6 320.0 L268.4 335.0 L255.1 345.0 L251.8 365.0 L231.9 357.5 L208.7 352.5 L205.4 345.0 L228.6 325.0 L231.9 300.0 L261.7 305.0 L268.4 295.0 L251.8 280.0 L251.8 255.0 L238.5 250.0 L238.5 230.0 L222.0 220.0 L205.4 215.0 L185.5 202.5 L152.4 212.5 L129.2 227.5 L102.7 237.5 L86.1 227.5 L59.6 226.0 L36.4 220.0 L29.8 227.5 L19.9 220.0 L9.9 205.0 L18.2 171.0 L23.2 145.0 L46.4 110.0 L69.6 92.5 L66.3 75.0 Z"/>
-            <path class="land-pattern" d="M53.0 50.0 L79.5 30.0 L116.0 30.0 L149.1 35.0 L172.3 45.0 L198.8 45.0 L222.0 55.0 L241.9 55.0 L271.7 50.0 L284.9 60.0 L291.6 25.0 L308.1 20.0 L324.7 20.0 L344.6 10.0 L371.1 7.5 L397.6 30.0 L410.8 40.0 L404.2 65.0 L434.0 65.0 L444.0 95.0 L467.1 105.0 L487.0 110.0 L510.2 105.0 L530.1 127.5 L550.0 127.5 L569.9 132.5 L589.7 147.5 L601.3 145.0 L596.4 165.0 L586.4 185.0 L593.0 210.0 L586.4 232.5 L559.9 232.5 L540.0 247.5 L536.7 270.0 L516.8 270.0 L497.0 280.0 L473.8 290.0 L444.0 300.0 L430.7 315.0 L424.1 317.5 L437.3 345.0 L447.3 360.0 L467.1 352.5 L483.7 355.0 L477.1 372.5 L457.2 375.0 L434.0 382.5 L414.1 397.5 L397.6 405.0 L381.0 397.5 L384.3 380.0 L377.7 365.0 L347.9 357.5 L361.1 345.0 L384.3 330.0 L387.6 315.0 L371.1 320.0 L347.9 320.0 L328.0 310.0 L314.7 295.0 L291.6 300.0 L281.6 320.0 L268.4 335.0 L255.1 345.0 L251.8 365.0 L231.9 357.5 L208.7 352.5 L205.4 345.0 L228.6 325.0 L231.9 300.0 L261.7 305.0 L268.4 295.0 L251.8 280.0 L251.8 255.0 L238.5 250.0 L238.5 230.0 L222.0 220.0 L205.4 215.0 L185.5 202.5 L152.4 212.5 L129.2 227.5 L102.7 237.5 L86.1 227.5 L59.6 226.0 L36.4 220.0 L29.8 227.5 L19.9 220.0 L9.9 205.0 L18.2 171.0 L23.2 145.0 L46.4 110.0 L69.6 92.5 L66.3 75.0 Z"/>
+  <div class="band"><div class="wrap split">
+    <div class="main"><h2 style="margin-bottom:16px">Краєзнавство</h2><div id="home-lore"></div></div>
+    <aside><div class="fact"><p class="kicker">Чи знаєте ви?</p><p class="q">Тут буде короткий перевірений факт про місце екскурсії.</p><p class="caption">Джерело: [назва джерела]</p></div></aside>
+  </div></div>
+</section>
 
-            <!-- Майбутні екскурсії -->
-            <a class="pt pt-upcoming" href="excursion.html?id=kyiv-podil" aria-label="Київ: Поділ, 13 грудня">
-              <circle class="halo" cx="282.3" cy="102.5" r="14"/><circle class="dot" cx="282.3" cy="102.5" r="7"/>
-              <text x="296" y="107">Київ</text>
-            </a>
-            <a class="pt pt-upcoming" href="excursion.html?id=lviv-dvoryky" aria-label="Львів: дворики, 20 грудня">
-              <circle class="halo" cx="67.3" cy="133" r="14"/><circle class="dot" cx="67.3" cy="133" r="7"/>
-              <text x="81" y="138">Львів</text>
-            </a>
-            <a class="pt pt-upcoming" href="excursion.html?id=kamianets-fortecia" aria-label="Кам’янець-Подільський: фортеця, 10 січня">
-              <circle class="halo" cx="151.7" cy="191" r="14"/><circle class="dot" cx="151.7" cy="191" r="7"/>
-              <text x="122" y="176">Кам’янець-Подільський</text>
-            </a>
-            <a class="pt pt-upcoming" href="excursion.html?id=chernihiv-legendy" aria-label="Чернігів: легенди, 17 січня">
-              <circle class="halo" cx="307.8" cy="50.5" r="14"/><circle class="dot" cx="307.8" cy="50.5" r="7"/>
-              <text x="322" y="55">Чернігів</text>
-            </a>
-
-            <!-- Проведені (звіти) -->
-            <a class="pt pt-report" href="report.html?id=uman-sofiivka" aria-label="Звіт: Умань, Софіївка">
-              <circle class="halo" cx="272.3" cy="187.5" r="12"/><circle class="dot" cx="272.3" cy="187.5" r="6"/>
-              <text x="285" y="192">Умань</text>
-            </a>
-            <a class="pt pt-report" href="report.html?id=odesa-gastro" aria-label="Звіт: Одеса, гастрономічна прогулянка">
-              <circle class="halo" cx="289.2" cy="301" r="12"/><circle class="dot" cx="289.2" cy="301" r="6"/>
-              <text x="302" y="306">Одеса</text>
-            </a>
-            <a class="pt pt-report" href="report.html?id=poltava-muzei" aria-label="Звіт: Полтава, музеї">
-              <circle class="halo" cx="415.8" cy="145.5" r="12"/><circle class="dot" cx="415.8" cy="145.5" r="6"/>
-              <text x="429" y="150">Полтава</text>
-            </a>
-            <a class="pt pt-report" href="report.html?id=lutsk-zamok" aria-label="Звіт: Луцьк, замок Любарта">
-              <circle class="halo" cx="110.3" cy="87.5" r="12"/><circle class="dot" cx="110.3" cy="87.5" r="6"/>
-              <text x="123" y="92">Луцьк</text>
-            </a>
-          </svg>
-          <div class="map-legend caption">
-            <span><i class="legend-upcoming"></i>Майбутні екскурсії</span>
-            <span><i class="legend-report"></i>Проведені, є звіт</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ornament" role="presentation"></div>
-
-    <!-- ===================== АНОНСИ ===================== -->
-    <section class="section" aria-labelledby="announces-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Анонси</span>
-            <h2 class="h2" id="announces-title">Майбутні екскурсії</h2>
-          </div>
-          <a class="more-link" href="excursions.html">Усі анонси</a>
-        </div>
-
-        <ul class="topics" aria-label="Теми екскурсій">
-          <li><a href="excursions.html?tema=istoriia">Історія</a></li>
-          <li><a href="excursions.html?tema=arkhitektura">Архітектура</a></li>
-          <li><a href="excursions.html?tema=pryroda">Природа</a></li>
-          <li><a href="excursions.html?tema=mistyka">Містика</a></li>
-          <li><a href="excursions.html?tema=hastronomiia">Гастрономія</a></li>
-          <li><a href="excursions.html?tema=muzei">Музеї</a></li>
-        </ul>
-
-        <div class="cards">
-          <article class="card">
-            <div class="announce-top">
-              <div class="date-block" aria-hidden="true"><b>20</b><span>грудня</span></div>
-              <div>
-                <span class="kicker">Архітектура · Львів</span>
-                <h3 class="h3"><a href="excursion.html?id=lviv-dvoryky">Львівські дворики й балкони</a></h3>
-              </div>
-            </div>
-            <dl class="details small">
-              <div><dt>Стан</dt><dd><span class="badge badge-full">Місць немає</span></dd></div>
-              <div><dt>Дата</dt><dd>20 грудня, 12:00</dd></div>
-              <div><dt>Збір</dt><dd>площа Ринок, біля ратуші</dd></div>
-              <div><dt>Тривалість</dt><dd>2 год</dd></div>
-              <div><dt>Вартість</dt><dd>350 грн</dd></div>
-            </dl>
-            <a class="btn btn-secondary" href="excursion.html?id=lviv-dvoryky#zapys">У список очікування</a>
-          </article>
-
-          <article class="card">
-            <div class="announce-top">
-              <div class="date-block" aria-hidden="true"><b>10</b><span>січня</span></div>
-              <div>
-                <span class="kicker">Історія · Кам’янець-Подільський</span>
-                <h3 class="h3"><a href="excursion.html?id=kamianets-fortecia">Стара фортеця і Старе місто</a></h3>
-              </div>
-            </div>
-            <dl class="details small">
-              <div><dt>Стан</dt><dd><span class="badge badge-open">Є місця</span></dd></div>
-              <div><dt>Дата</dt><dd>10 січня 2027, 10:00</dd></div>
-              <div><dt>Збір</dt><dd>Замковий міст</dd></div>
-              <div><dt>Тривалість</dt><dd>3 год</dd></div>
-              <div><dt>Вартість</dt><dd>450 грн</dd></div>
-            </dl>
-            <a class="btn btn-primary" href="excursion.html?id=kamianets-fortecia#zapys">Записатися</a>
-          </article>
-
-          <article class="card">
-            <div class="announce-top">
-              <div class="date-block" aria-hidden="true"><b>17</b><span>січня</span></div>
-              <div>
-                <span class="kicker">Містика · Чернігів</span>
-                <h3 class="h3"><a href="excursion.html?id=chernihiv-legendy">Легенди старого Чернігова</a></h3>
-              </div>
-            </div>
-            <dl class="details small">
-              <div><dt>Стан</dt><dd><span class="badge badge-open">Є місця</span></dd></div>
-              <div><dt>Дата</dt><dd>17 січня 2027, 16:00</dd></div>
-              <div><dt>Збір</dt><dd>Красна площа</dd></div>
-              <div><dt>Тривалість</dt><dd>1 год 30 хв</dd></div>
-              <div><dt>Вартість</dt><dd>300 грн</dd></div>
-            </dl>
-            <a class="btn btn-primary" href="excursion.html?id=chernihiv-legendy#zapys">Записатися</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ЗВІТИ ===================== -->
-    <section class="section section-alt" aria-labelledby="reports-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Звіти</span>
-            <h2 class="h2" id="reports-title">Як це було</h2>
-          </div>
-          <a class="more-link" href="reports.html">Усі звіти</a>
-        </div>
-
-        <div class="cards">
-          <article class="card">
-            <div class="ph report-photo" role="img" aria-label="Місце для фото: алея парку «Софіївка»"><span class="ph-label">Фото з екскурсії</span></div>
-            <div class="report-meta">
-              <span class="badge badge-done">Проведено</span>
-              <span class="caption">8 листопада 2026 · Природа · Умань</span>
-            </div>
-            <h3 class="h3"><a href="report.html?id=uman-sofiivka">Осіння «Софіївка»</a></h3>
-            <dl class="stats">
-              <div><dt>учасників</dt><dd>18</dd></div>
-              <div><dt>км</dt><dd>5,2</dd></div>
-              <div><dt>тривалість</dt><dd>3 год</dd></div>
-            </dl>
-            <a class="btn btn-secondary" href="report.html?id=uman-sofiivka#galereia">Дивитися фото та відео</a>
-          </article>
-
-          <article class="card">
-            <div class="ph report-photo" role="img" aria-label="Місце для фото: дегустація на Привозі"><span class="ph-label">Фото з екскурсії</span></div>
-            <div class="report-meta">
-              <span class="badge badge-done">Проведено</span>
-              <span class="caption">25 жовтня 2026 · Гастрономія · Одеса</span>
-            </div>
-            <h3 class="h3"><a href="report.html?id=odesa-gastro">Смаки старої Одеси</a></h3>
-            <dl class="stats">
-              <div><dt>учасників</dt><dd>12</dd></div>
-              <div><dt>км</dt><dd>3,8</dd></div>
-              <div><dt>тривалість</dt><dd>2 год 30 хв</dd></div>
-            </dl>
-            <a class="btn btn-secondary" href="report.html?id=odesa-gastro#galereia">Дивитися фото та відео</a>
-          </article>
-
-          <article class="card">
-            <div class="ph report-photo" role="img" aria-label="Місце для фото: зала краєзнавчого музею"><span class="ph-label">Фото з екскурсії</span></div>
-            <div class="report-meta">
-              <span class="badge badge-done">Проведено</span>
-              <span class="caption">11 жовтня 2026 · Музеї · Полтава</span>
-            </div>
-            <h3 class="h3"><a href="report.html?id=poltava-muzei">Музейний день у Полтаві</a></h3>
-            <dl class="stats">
-              <div><dt>учасників</dt><dd>15</dd></div>
-              <div><dt>км</dt><dd>2,5</dd></div>
-              <div><dt>тривалість</dt><dd>4 год</dd></div>
-            </dl>
-            <a class="btn btn-secondary" href="report.html?id=poltava-muzei#galereia">Дивитися фото та відео</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ФОТО ТА ВІДЕО ===================== -->
-    <section class="section" aria-labelledby="gallery-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Фото та відео</span>
-            <h2 class="h2" id="gallery-title">Добірка з екскурсій</h2>
-          </div>
-          <a class="more-link" href="reports.html">Більше у звітах</a>
-        </div>
-
-        <div class="gallery">
-          <figure>
-            <div class="ph video" role="img" aria-label="Місце для відео з екскурсії в «Софіївці»">
-              <button class="play" type="button" aria-label="Відтворити відео: Осіння «Софіївка», 2 хв 40 с">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-              </button>
-              <span class="duration">2:40</span>
-            </div>
-            <figcaption class="caption">Осіння «Софіївка»: прогулянка до гроту Сцилли, 8 листопада 2026</figcaption>
-          </figure>
-
-          <div class="photo-grid">
-            <figure>
-              <div class="ph" role="img" aria-label="Місце для фото"></div>
-              <figcaption class="caption">Ставок у «Софіївці»</figcaption>
-            </figure>
-            <figure>
-              <div class="ph" role="img" aria-label="Місце для фото"></div>
-              <figcaption class="caption">Ряди Привозу, Одеса</figcaption>
-            </figure>
-            <figure>
-              <div class="ph" role="img" aria-label="Місце для фото"></div>
-              <figcaption class="caption">Музейна зала, Полтава</figcaption>
-            </figure>
-            <figure>
-              <div class="ph" role="img" aria-label="Місце для фото"></div>
-              <figcaption class="caption">Вежі замку Любарта, Луцьк</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="ornament" role="presentation"></div>
-
-    <!-- ===================== КРАЄЗНАВСТВО ===================== -->
-    <section class="section" aria-labelledby="articles-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Краєзнавство</span>
-            <h2 class="h2" id="articles-title">Статті про місця й людей</h2>
-          </div>
-          <a class="more-link" href="kraieznavstvo.html">Усі матеріали</a>
-        </div>
-
-        <div class="cards">
-          <article class="card article-card">
-            <div class="ph" role="img" aria-label="Місце для ілюстрації: вулиця Подолу"></div>
-            <div class="article-body">
-              <span class="kicker">Історія · Київ</span>
-              <h3 class="h3"><a href="article.html?id=podil-nazva">Чому Поділ називається Подолом</a></h3>
-              <p class="small">Що кажуть джерела про назву нижнього міста і що лишається на рівні переказів.</p>
-              <span class="caption">7 хв читання</span>
-            </div>
-          </article>
-
-          <article class="card article-card">
-            <div class="ph" role="img" aria-label="Місце для ілюстрації: фортечні мури"></div>
-            <div class="article-body">
-              <span class="kicker">Архітектура · Поділля</span>
-              <h3 class="h3"><a href="article.html?id=fortetsi-podillia">Фортеці Поділля: як їх читати</a></h3>
-              <p class="small">На що дивитися в мурах і вежах, щоб побачити, як фортеця змінювалася століттями.</p>
-              <span class="caption">10 хв читання</span>
-            </div>
-          </article>
-
-          <article class="card article-card">
-            <div class="ph" role="img" aria-label="Місце для ілюстрації: старий ринок"></div>
-            <div class="article-body">
-              <span class="kicker">Гастрономія · Південь</span>
-              <h3 class="h3"><a href="article.html?id=rynky-pivdnia">Ринки півдня як музеї без вітрин</a></h3>
-              <p class="small">Як на ринку прочитати історію міста: продукти, назви рядів і старі вивіски.</p>
-              <span class="caption">6 хв читання</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ЧИ ЗНАЄТЕ ВИ? ===================== -->
-    <section class="section section-alt" aria-labelledby="fact-title">
-      <div class="container">
-        <div class="fact">
-          <h2 id="fact-title">Чи знаєте ви?</h2>
-          <div>
-            <p>Парк «Софіївка» в Умані заклав граф Станіслав Потоцький 1796 року й назвав на честь своєї дружини Софії.</p>
-            <p class="source">Джерело: Національний дендрологічний парк «Софіївка» НАН України</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== ВІДГУКИ ===================== -->
-    <section class="section" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Відгуки</span>
-            <h2 class="h2" id="reviews-title">Що кажуть учасники</h2>
-          </div>
-        </div>
-        <!-- Відгуки збираються з нуля: показуються лише схвалені гідом. Поки їх немає — порожній стан. -->
-        <div class="reviews-empty">
-          <h3 class="h3">Відгуків поки немає</h3>
-          <p>Після екскурсії учасники можуть залишити відгук на сторінці звіту. Він з’явиться тут після перегляду.</p>
-          <a class="btn btn-secondary" href="reports.html">Залишити відгук до звіту</a>
-        </div>
-      </div>
-    </section>
-
-    <div class="ornament" role="presentation"></div>
-
-    <!-- ===================== СОЦМЕРЕЖІ ===================== -->
-    <section class="section" aria-labelledby="follow-title">
-      <div class="container follow">
-        <div>
-          <h2 class="h2" id="follow-title">Нові анонси в соцмережах</h2>
-          <p>Розклад, фото з екскурсій і короткі історії між поїздками.</p>
-        </div>
-        <!-- TODO: гід надасть посилання -->
-        <ul class="social">
-          <li><a href="#" data-social="telegram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg>Telegram</a></li>
-          <li><a href="#" data-social="instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a></li>
-          <li><a href="#" data-social="facebook">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></svg>Facebook</a></li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== ПІДВАЛ ===================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="site-name" href="index.html">Екскурсії <span>та</span> краєзнавство</a>
-          <p class="small" style="margin-top: 12px; color: var(--ink-muted); max-width: 30em;">Авторські екскурсії по всій Україні. Записатися можна на сторінці екскурсії, підтвердження надійде від гіда.</p>
-        </div>
-        <nav aria-label="Розділи сайту">
-          <h2>Розділи</h2>
-          <ul>
-            <li><a href="excursions.html">Екскурсії</a></li>
-            <li><a href="reports.html">Звіти</a></li>
-            <li><a href="kraieznavstvo.html">Краєзнавство</a></li>
-          </ul>
-        </nav>
-        <div>
-          <h2>Контакти</h2>
-          <!-- TODO: гід надасть посилання -->
-          <ul>
-            <li><a href="#" data-social="telegram">Telegram</a></li>
-            <li><a href="#" data-social="instagram">Instagram</a></li>
-            <li><a href="#" data-social="facebook">Facebook</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom caption">
-        <span>© <span id="year">2026</span> Екскурсії та краєзнавство</span>
-        <span>Фото людей публікуються лише за їхньою згодою.</span>
-      </div>
+<!-- TOURS -->
+<section data-view="tours" hidden>
+  <div class="band"><div class="wrap">
+    <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ Екскурсії</span></p>
+    <p class="kicker">Анонси</p>
+    <h1 style="margin:8px 0 24px" id="tours-title" tabindex="-1">Майбутні екскурсії</h1>
+    <div class="chips" role="group" aria-label="Фільтр за видом" id="filters" style="margin-bottom:32px">
+      <button class="chip" type="button" data-cat="all" aria-pressed="true">Усі</button>
+      <button class="chip" type="button" data-cat="pishi" aria-pressed="false">Піші</button>
+      <button class="chip" type="button" data-cat="tematychni" aria-pressed="false">Тематичні</button>
     </div>
-  </footer>
+    <div class="grid" id="tours-list"></div>
+    <p class="small muted" style="margin-top:32px">Більше ідей для майбутніх поїздок дивіться в розділі <a href="#reports">«Ідеї екскурсій»</a>.</p>
+  </div></div>
+</section>
 
-  <script src="js/main.js"></script>
+<!-- TOUR -->
+<section data-view="tour" hidden>
+  <div class="band"><div class="wrap">
+    <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ <a href="#tours">Екскурсії</a> / <span id="tour-crumb"></span></span></p>
+    <div class="split">
+      <div class="main stack" style="gap:24px">
+        <div><p class="kicker" id="tour-kicker"></p><h1 id="tour-title" tabindex="-1" style="margin-top:8px"></h1></div>
+        <p class="lead" id="tour-lead"></p>
+        <div id="tour-hero"></div>
+        <div class="article" id="tour-article"></div>
+        <div id="tour-stops"></div>
+        <div class="fact"><p class="kicker">Чи знаєте ви?</p><p class="q" id="tour-fact-q"></p><p class="caption" id="tour-fact-src"></p></div>
+      </div>
+      <aside>
+        <div class="card stack">
+          <div style="display:flex;gap:16px;align-items:center"><div class="date" id="tour-date"></div><span id="tour-badge"></span></div>
+          <dl class="details" id="tour-details"></dl>
+          <hr class="sep" style="margin:0">
+          <h2 style="font-size:19px;line-height:26px">Запис на екскурсію</h2>
+          <form id="signup" novalidate>
+            <label for="f-name">Ім’я<input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name" hidden></span></label>
+            <label for="f-phone">Телефон<input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err" id="e-phone" hidden></span></label>
+            <label for="f-count">Кількість учасників<input id="f-count" name="count" type="number" min="1" max="30" value="1" required><span class="err" id="e-count" hidden></span></label>
+            <button class="btn" type="submit" id="signup-btn">Записатися</button>
+          </form>
+          <p class="small muted">Після запису на екскурсію чекайте підтвердження вашої участі від керівника групи.</p>
+        </div>
+      </aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONFIRM -->
+<section data-view="confirm" hidden>
+  <div class="band"><div class="wrap article">
+    <p class="kicker">Запис підтверджено</p>
+    <h1 id="confirm-title" tabindex="-1" style="margin:8px 0 16px">Дякуємо, ми вас чекаємо</h1>
+    <p class="lead" style="margin-bottom:32px">Ми зв’яжемося з вами за вказаним телефоном, щоб підтвердити участь.</p>
+    <div class="card" style="margin-bottom:32px">
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px"><div class="date" id="c-date"></div><h2 style="font-size:24px" id="c-title"></h2></div>
+      <dl class="details" id="c-details"></dl>
+    </div>
+    <div class="row"><a class="btn" href="#home">На головну</a><a class="btn btn--ghost" href="#tours">Інші екскурсії</a></div>
+    <p class="caption" style="margin-top:16px">Це прототип: дані нікуди не надсилаються.</p>
+  </div></div>
+</section>
+
+<!-- REPORTS -->
+<section data-view="reports" hidden>
+  <div class="band"><div class="wrap">
+    <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ Ідеї екскурсій</span></p>
+    <p class="kicker">Ще не заплановано</p>
+    <h1 style="margin:8px 0 16px" id="reports-title" tabindex="-1">Ідеї майбутніх екскурсій по Харківщині</h1>
+    <p class="lead" style="max-width:680px;margin-bottom:32px">Це місця, куди ми хотіли б поїхати. Дат поки немає: Харківщина лишається небезпечною, тому поїздки плануємо лише там, де можна безпечно побувати.</p>
+    <div class="grid" id="reports-list"></div>
+  </div></div>
+</section>
+
+<!-- REPORT -->
+<section data-view="report" hidden>
+  <div class="band"><div class="wrap">
+    <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ <a href="#reports">Ідеї екскурсій</a> / <span id="report-crumb"></span></span></p>
+    <p class="kicker">Ідея екскурсії</p>
+    <h1 id="report-title" tabindex="-1" style="margin:8px 0 12px"></h1>
+    <p class="small muted" id="report-meta" style="margin-bottom:12px"></p>
+    <span class="badge">Дата не призначена</span>
+    <div id="idea-body"></div>
+  </div></div>
+</section>
+
+<!-- LORE -->
+<section data-view="lore" hidden>
+  <div class="band"><div class="wrap">
+    <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ Краєзнавство</span></p>
+    <p class="kicker">Краєзнавство</p>
+    <h1 style="margin:8px 0 32px" id="lore-title" tabindex="-1">Краєзнавчі матеріали</h1>
+    <div class="split">
+      <div class="main" id="lore-list"></div>
+      <aside><div class="fact"><p class="kicker">Чи знаєте ви?</p><p class="q">Тут буде короткий перевірений факт про місце екскурсії.</p><p class="caption">Джерело: [назва джерела]</p></div></aside>
+    </div>
+  </div></div>
+</section>
+
+<!-- ARTICLE -->
+<section data-view="article" hidden>
+  <div class="band"><div class="wrap split">
+    <article class="main article">
+      <p class="crumbs"><a href="#home">Головна</a> <span class="muted">/ <a href="#lore">Краєзнавство</a></span></p>
+      <p class="kicker">Краєзнавство</p>
+      <h1 id="article-title" tabindex="-1" style="margin:8px 0 12px"></h1>
+      <p class="small muted" id="article-meta"></p>
+      <hr class="sep" style="margin:24px 0">
+      <div id="article-body"></div>
+    </article>
+    <aside class="stack">
+      <div class="card" style="background:var(--bg2)"><p class="kicker" style="color:var(--ink)">Джерела</p><div class="small" id="article-src" style="margin-top:8px"></div></div>
+      <div class="card"><p class="kicker">Читайте також</p><div id="article-more" style="margin-top:8px"></div></div>
+    </aside>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div><p style="font-family:var(--serif);font-weight:700;font-size:19px">Екскурсії та краєзнавство</p><p class="muted">Анонси, звіти, фото та цікаві факти.</p></div>
+    <div><p style="font-weight:700">Контакти</p><p><a href="mailto:Udjin99b@gmail.com">Udjin99b@gmail.com</a> <button class="copy" type="button" data-copy="Udjin99b@gmail.com">Скопіювати</button></p></div>
+  </div>
+</footer>
+
+<script>
+const TOURS=[
+ {id:'t1',d:'27',m:'грудня',cat:'pishi',type:'Піша екскурсія',title:'Слід мандрівного філософа: Сковорода в Харкові',free:true,time:'10:00',meet:'біля входу до Свято-Покровського монастиря, вул. Університетська, 8',dur:'2 год',price:'за домовленістю',heroAlt:'Портрет Григорія Сковороди',hero:'img/skovoroda_portret.jpg',
+  lead:'У Харкові Сковорода викладав, жив у монастирських келіях і писав листи улюбленому учневі. Пройдемо його містом і дізнаємося, чому мандрівного філософа називають українським Сократом.',
+  about:'<h2 style="margin-top:0">Що вас чекає</h2><p>Григорій Сковорода народився 3 грудня 1722 року, тож наша прогулянка відбудеться невдовзі після його дня народження. У Харкові він з’явився 1759 року й викладав у Харківському колегіумі при Покровському монастирі. Звідси він писав листи Михайлу Ковалінському, найвідданішому учневі.</p><p>Ми пройдемо місцями, пов’язаними з його ім’ям: від найстарішої збереженої споруди міста до муралів і університету, що носить його ім’я. Дорогою прочитаємо уривки з листів і поговоримо про головну думку філософа: «пізнай самого себе».</p><h2>Корисно знати</h2><p>Екскурсія просто неба: одягайтеся тепло й візьміть зручне взуття. Якщо через безпеку частина території буде недоступна, маршрут зміниться, про це повідомимо заздалегідь.</p>',
+  stops:[
+   {title:'Свято-Покровський монастир і собор',where:'вул. Університетська, 8 · місце збору',photo:'Покровський собор',imgs:[{src:'img/monastery.jpg',alt:'Свято-Покровський монастир у Харкові',cls:'r43'},{src:'img/monument.jpg',alt:'Пам’ятник Григорію Сковороді біля монастиря',cls:'r34'}],text:'Монастир заснували 1726 року, і при ньому працював Харківський колегіум, де викладав Сковорода. Покровський собор — найстаріша збережена споруда міста, а його дзвіниця 1689 року нагадує оборонну вежу фортеці. Поруч із монастирем стоїть пам’ятник Сковороді.'},
+   {title:'Історичний музей імені Сумцова',where:'вул. Університетська, 5',photo:'Харківський історичний музей',imgs:[{src:'img/museum.jpg',alt:'Харківський історичний музей імені Сумцова',cls:'r43'}],text:'Поруч із монастирем стоїть Харківський історичний музей. У 1920–1941 роках він носив ім’я Сковороди як Музей Слобідської України. Розповімо, як ім’я філософа жило в місті й після нього.'},
+   {title:'Мурал на Римарській, 19',where:'вул. Римарська, 19',photo:'мурал зі Сковородою',imgs:[{src:'img/mural.jpg',alt:'Мурал зі Сковородою на Римарській, 19',cls:'r43'}],text:'Мурал створили наприкінці 2021 року до ювілею філософа на стіні будинку 1914 року. Сковорода в синьому жупані, з книгою та палицею. Автори — викладачі Харківської академії дизайну і мистецтв Анастасія Худякова та Михайло Новіков. Російські обстріли поблизу пошкодили стінопис, зокрема обличчя, тож покажемо, у якому він стані нині.'},
+   {title:'Мурал на вулиці Алчевських',where:'початок вулиці Алчевських',photo:'студентський мурал',imgs:[{src:'img/alchevskykh.jpg',alt:'Мурал на початку вулиці Алчевських',cls:'r34'}],text:'Ще один мурал до ювілею намалювали студенти педуніверситету. Вулиця Алчевських, що веде до університету, починається з цього малюнка.'},
+   {title:'Університет імені Сковороди',where:'вул. Алчевських, 29 · завершення',photo:'університет імені Сковороди',imgs:[{src:'img/university.jpg',alt:'Пам’ятник Сковороді біля університету',cls:'r43'}],text:'Університет заснований 1804 року й носить ім’я філософа. У його внутрішньому дворі стояв пам’ятник Сковороді, який після ракетного удару по університету відкопали з-під уламків майже неушкодженим. Тут завершимо екскурсію.'}
+  ],
+  fact:{q:'Музей Сковороди в селі Сковородинівка на Харківщині зруйнував російський ракетний удар у ніч на 7 травня 2022 року, але дуб, під яким любив відпочивати філософ, вцілів.',src:'Укрінформ, Zaxid.net'}
+ },
+ {id:'t2',d:'10',m:'січня',cat:'tematychni',type:'Літературна екскурсія',title:'Грицько з Основи: Харків Квітки-Основ’яненка',free:true,time:'11:00',meet:'на площі Конституції, біля станції метро «Історичний музей»',dur:'2 год',price:'за домовленістю',heroAlt:'Портрет Григорія Квітки-Основ’яненка, літографія',hero:'img/kvitka_portret.jpg',
+  lead:'Він підписувався Основ’яненком на честь рідної слободи, що тепер є частиною Харкова. Пройдемо містом, де він засновував театр, писав «Марусю» й слухав історії від свого візника.',
+  about:'<h2 style="margin-top:0">Що вас чекає</h2><p>Григорій Квітка народився 29 листопада 1778 року в слободі Основа, яка нині входить до складу Харкова, а псевдонім Основ’яненко взяв від її назви. 1812 року за його ініціативи у Харкові постав театр, і він став його першим директором. Пізніше він очолював харківську палату кримінального суду і допомагав заснувати публічну бібліотеку.</p><p>Ми пройдемо центром міста: від площі Конституції, де колись ставили балаган для вистав, до вулиці з його іменем і до місць, пов’язаних з пам’яттю про письменника. Дорогою згадаємо повість «Маруся», комедії «Сватання на Гончарівці» та «Шельменко-денщик» і розповімо, де він брав сюжети: багато історій доставив йому візник Лук’ян.</p><h2>Корисно знати</h2><p>Екскурсія просто неба: одягайтеся тепло й візьміть зручне взуття. Якщо через безпеку частина території буде недоступна, маршрут зміниться, про це повідомимо заздалегідь.</p>',
+  stops:[
+   {title:'Площа Конституції',where:'місце збору',photo:'площа Конституції',imgs:[{src:'img/ploshcha.jpg',alt:'Площа Конституції в Харкові на старому фото',cls:'r169'}],text:'Колись ця площа називалася Ярмарковою, і тут для вистав облаштували балаган, щоб потім у Харкові з’явився справжній театр. Це початок історії, за якою стоїть ім’я Квітки.'},
+   {title:'Вулиця Квітки-Основ’яненка і пам’ятник',where:'вул. Квітки-Основ’яненка',photo:'пам’ятник Квітці-Основ’яненку',imgs:[{src:'img/kvitka.jpg',alt:'Пам’ятник Квітці-Основ’яненку на однойменній вулиці в Харкові',cls:'r34'}],text:'Коротка вулиця, довжиною близько 350 м, починається біля площі Конституції і спускається до Павлівської площі. Тут стоїть пам’ятник письменнику. Розповімо, як його літературні герої — від Шельменка до Марусі — увійшли в харківську культуру.'},
+   {title:'Свято-Покровський монастир',where:'вул. Університетська, 8',photo:'Покровський собор',imgs:[{src:'img/pokrovsky.jpg',alt:'Свято-Покровський монастир у Харкові',cls:'r43'}],text:'Квітка-Основ’яненко помер у Харкові 20 серпня 1843 року. Його надгробок з часом перенесли до Покровського собору, а звідти — на друге міське кладовище. Це та сама зупинка, що й в екскурсії про Сковороду: добра нагода побачити старійшу збережену споруду міста.'},
+   {title:'Харківський літературний музей',where:'вул. Багалія, 6 · завершення',photo:'літературний музей',imgs:[{src:'img/litmuzei.jpg',alt:'Вхід до Харківського літературного музею',cls:'r43'}],text:'У музеї зберігають близько 30 тисяч предметів, пов’язаних з харківською й українською літературою, і він брав участь у проєкті «Великі земляки» про Квітку-Основ’яненка. Тут завершимо екскурсію.'}
+  ],
+  fact:{q:'Коли молодий поет Євген Гребінка приїхав в Основу й запитав у дідка за книгою, чи вдома пан Основ’яненко, той одразу впізнав гостя за портретом. Дідоком виявився сам письменник.',src:'Укрінформ'}
+ },
+ {id:'t3',d:'24',m:'січня',cat:'tematychni',type:'Архітектурна екскурсія',title:'Перша столиця: Харків, збудований як майбутнє',free:true,time:'11:00',meet:'на площі Свободи, біля Держпрому',dur:'2 год',price:'за домовленістю',heroAlt:'Будівля у Центральному районі Харкова, побудована у часи першої столиці',hero:'img/pershastolytsia.jpg',
+  lead:'З 1919 до 1934 року Харків був столицею Радянської України й перетворився на величезний будівельний майданчик. Пройдемо спорудами тієї епохи: Держпромом, Будинком проектів і будинком «Слово» — і розкажемо, що вони пережили.',
+  about:'<h2 style="margin-top:0">Що вас чекає</h2><p>Харків був столицею Української Радянської Республіки від 19 грудня 1919 до 24 червня 1934 року. Саме в ці роки місто стало найбільшим будівельним майданчиком країни, і тут найвиразніше проявився конструктивізм. Столицю перенесли до Києва після постанови, ухваленої в січні 1934 року, тож багато задумів лишилися недобудованими.</p><p>Ми обійдемо чотири споруди: від Держпрому та сусідніх будинків на площі Свободи до будинку «Слово», де жили письменники, яких пізніше назвали «Розстріляним відродженням». Дорогою розберемося, чим конструктивізм відрізняється від сталінського стилю і чому одну з будівель добудовували понад двадцять років.</p><h2>Корисно знати</h2><p>Екскурсія просто неба: одягайтеся тепло й візьміть зручне взуття. Деякі будівлі на площі Свободи постраждали від російських обстрілів, тому підходитимемо лише туди, де це безпечно. Якщо частина території буде недоступна, маршрут зміниться, про це повідомимо заздалегідь.</p>',
+  stops:[
+   {title:'Держпром',where:'пл. Свободи, 5 · місце збору',photo:'Держпром',imgs:[{src:'img/derzhprom.jpg',alt:'Держпром на площі Свободи в Харкові',cls:'r34'}],text:'Будівництво почалося 1925 року, а відкрили Держпром 7 листопада 1928-го. Архітектори Сергій Серафімов, Самуїл Кравець і Марк Фельгер звели 13 поверхів заввишки 63 м. З 1928 до 1934 року тут працювала Рада народних комісарів УСРР, тож це справжнє серце столиці. 2022 року ЮНЕСКО взяла будівлю під посилений захист, а 28 жовтня 2024 року по ній влучила російська керована авіабомба.'},
+   {title:'Будинок проектів',where:'пл. Свободи, 4',photo:'Будинок проектів',imgs:[{src:'img/budynok_proektiv.jpg',alt:'Будинок проектів на площі Свободи в Харкові, старе фото',cls:'r43'}],text:'Проєкт Сергія Серафімова та Марії Зандберг переміг у всесоюзному конкурсі 1930 року. Будівництво завершили 1932-го, відкрили 1933-го для проєктних і будівельних установ УСРР. Під час війни будівля вигоріла, а 1961 року її перебудували, і вона втратила частину конструктивістських форм. Нині це головний корпус університету Каразіна.'},
+   {title:'Будинок кооперації',where:'пл. Свободи, 6',photo:'Будинок кооперації',imgs:[{src:'img/kooperatsii.jpg',alt:'Будинок кооперації на площі Свободи, нині північний корпус університету Каразіна',cls:'r43'}],text:'Його почали будувати 1929 року й планували для уряду УСРР, але добудували лише 1954-го, і вже не в конструктивістському, а в сталінському стилі. Це приклад столиці, яка не встигла завершити свої плани. Нині тут північний корпус університету Каразіна.'},
+   {title:'Будинок «Слово»',where:'вул. Культури, 9 · завершення',photo:'будинок «Слово»',imgs:[{src:'img/slovo.jpg',alt:'Будинок «Слово» у Харкові, вид з двору',cls:'r43'}],text:'Житловий кооператив для письменників збудували наприкінці 1920-х за проєктом Михайла Дашкевича, а мешканці вселилися 1929 року. Будинок має форму літери «С», як початок слова «слово». Тут жили Микола Хвильовий, Остап Вишня, Павло Тичина, Володимир Сосюра та Іван Багряний. Нині це пам’ятка історії; у вересні 2022 року будинок постраждав від російських обстрілів.'}
+  ],
+  fact:{q:'У 1930-х роках узимку для опалення Держпрому щодня спалювали до 25 тонн вугілля.',src:'Telegraf'}
+ }
+];
+const IDEAS=[
+ {id:'i1',place:'Село Сковородинівка, Харківщина',title:'Сковородинівка: де завершилась мандрівка філософа',teaser:'Місце, де 1794 року завершився шлях Сковороди, і музей, який відновлюють після ракетного удару.',
+  lead:'Останні роки життя мандрівний філософ провів на хуторі Пан-Іванівка, нинішній Сковородинівці. Тут він помер 9 листопада 1794 року.',
+  about:'<h2 style="margin-top:0">Чим важливе це місце</h2><p>У Сковородинівці працює Національний літературно-меморіальний музей Григорія Сковороди, а поруч розташована могила філософа. Російський ракетний удар у ніч на 7 травня 2022 року зруйнував будівлю музею, але дуб, під яким любив відпочивати Сковорода, вцілів.</p><p>Музей не припинив роботу. У грудні 2023 року в уцілілій коморі XVIII століття вже діяв арт-хаб «LIBERTY», де приймали відвідувачів і де стоїть відома статуя філософа. Заступниця директора тоді пояснювала, що через статус пам’ятки історії та архітектури з самою будівлею музею майже нічого не можна робити. Станом на листопад 2025 року реставратори відновили 27 експонатів, а повне відновлення колекції може тривати десятиліттями.</p>',
+  qs:['Чому зруйновану пам’ятку не можна швидко відбудувати?','Що вже вдалося врятувати й відновити з експонатів?','Яким було життя Сковороди на Слобожанщині в останні 25 років?'],
+  note:'Дату не призначено. Харківщина зазнає обстрілів, тому поїздку призначимо лише тоді, коли можна безпечно доїхати і коли музей приймає відвідувачів.',
+  fact:{q:'Реставраторам довелося складати один із бюстів філософа з уламків, а загублену частину вуха вони знайшли в сусідній шухляді.',src:'Українська правда'},
+  srcs:[{t:'Еспресо: музей Сковороди зруйнований, але з будівлею нічого не можна робити',u:'https://espreso.tv/natsionalniy-muzey-skovorodi-zruynovaniy-ale-cherez-status-pamyatki-istorii-z-budivleyu-nichogo-ne-mozhna-robiti-zastupnitsya-direktora'},{t:'Українська правда: реставратори відновили 27 експонатів',u:'https://life.pravda.com.ua/culture/restavratori-vidnovili-27-eksponativ-z-muzeyu-skovorodi-yakiy-znishchili-rosiyani-311380'}]},
+ {id:'i2',place:'Чугуїв, близько 40 км від Харкова',title:'Чугуїв: батьківщина Рєпіна і місто військових поселень',teaser:'Місто, де народився Ілля Рєпін і де збереглася спадщина військових поселень.',
+  lead:'Ілля Рєпін народився в Чугуєві 5 серпня 1844 року й прожив у рідному місті перші 19 років життя.',
+  about:'<h2 style="margin-top:0">Що тут можна побачити</h2><p>Будинок-музей Рєпіна розташований у невеликому одноповерховому будинку часів військових поселень, початку XIX століття. У ньому художник жив і працював у 1876–1877 роках. За словами краєзнавців, Чугуїв — єдине в Україні місто, де збереглися планування, окремі будівлі й цілі ансамблі центру військових поселень.</p><p>Окрема тема — як змінюється погляд на самого художника. У січні 2024 року фінський музей «Атенеум» назвав Рєпіна українським художником, а чугуївський музей присвятив його постаті проєкт «Ілля Рєпін: далекий близький».</p><h2>Звідки назва міста</h2><p>Походження назви достеменно невідоме, найімовірніше вона тюркська. Відома легенда пов’язує її зі словом «чуга» — так називали вузький каптан, але це лише легенда.</p>',
+  qs:['Чому Рєпіна дедалі частіше називають українським художником?','Що таке військові поселення і як вони змінили вигляд Чугуєва?','Звідки насправді походить назва міста?'],
+  note:'Дату не призначено. Чугуїв перебуває на Харківщині, де тривають обстріли, тому перед поїздкою перевіримо безпеку маршруту та те, чи працюють музеї.',
+  fact:{q:'За місцевими переказами, приїжджаючи до рідного міста, Рєпін любив наймати бричку, брати друзів і кататися з вітерцем.',src:'Радіо Свобода'},
+  srcs:[{t:'Радіо Свобода: Ілля Рєпін і Україна',u:'https://www.radiosvoboda.org/a/khudozhnyk-illya-repin-ukrayina/32911149.html'},{t:'Чугуївська громада: походження назви міста',u:'https://chuguiv-gromada.gov.ua/en/?p=7684'},{t:'Travels in UA: Художньо-меморіальний музей Іллі Рєпіна',u:'https://travelsinua-prod.azurewebsites.net/en-US/object/1552/khudozhno-memorialnyy-muzey-illi-ryepina'},{t:'Обозреватель: виставка на батьківщині Рєпіна (2005)',u:'https://www.obozrevatel.com/ukr/culture/78405-unikalna-vistavka-na-batkivschini-i--repina.htm'}]},
+ {id:'i3',place:'Місто Ізюм, Харківщина',title:'Ізюм: козацька столиця на Сіверському Дінці',teaser:'Полкове місто 1685 року, фортеця з вежами та історія про те, як козаки стали гусарами.',
+  lead:'Ізюм називають воротами Слобожанщини: тут степ зустрічається з річковою долиною Сіверського Дінця.',
+  about:'<h2 style="margin-top:0">Козаки і гусари</h2><p>1685 року Ізюм став центром Ізюмського слобідського козацького полку, який створили для захисту південних кордонів від набігів кримських і ногайських татар. 1732 року в полку було 17 сотень. За давнім описом, і замок, і місто були укріплені чотирнадцятьма чотирикутними та однією шестикутною баштою.</p><p>1765 року козацькі полки Слобожанщини ліквідували, а їхні війська перебудували за зразком гусарських. Так ізюмці зі слобідських козаків стали гусарами.</p><h2>Про що ще розповімо</h2><p>Про назву міста: версія про сушений виноград — пізній міф. Уже 1571 року згадується Ізюмська сторожа, а 1639 року — Ізюмське містечко. Ізюм пережив важкі випробування 2022 року, і громада поступово відновлюється.</p>',
+  qs:['Чому полкове місто виникло саме біля броду через Сіверський Донець?','Як із козацького полку постав гусарський?','Звідки насправді походить назва міста?'],
+  note:'Дату не призначено. Ізюм сильно постраждав у 2022 році, тому екскурсію проведемо лише тоді, коли поїздка безпечна і зрозуміло, що там можна побачити.',
+  fact:{q:'Версія, що Ізюм названий на честь сушеного винограду, — пізній міф: Ізюмську сторожу згадують уже 1571 року.',src:'Telegraf'},
+  srcs:[{t:'Encyclopedia of Ukraine: Izium regiment',u:'https://www.encyclopediaofukraine.com/pages%5CI%5CZ%5CIziumregiment.htm'},{t:'Желтобородов: слобідські гусарські полки у війні 1768–1774 років',u:'https://periodicals.karazin.ua/drevnosti/article/download/5085/4629'},{t:'Telegraf: звідки походить назва Ізюм',u:'https://news.telegraf.com.ua/ukr/puteshestviya/2025-12-23/5928817-nazva-zovsim-ne-solodka-zvidki-naspravdi-pokhodit-imya-tsogo-mista-na-kharkivshchini/amp'},{t:'Єврофест: Ізюм — серце Слобожанщини',u:'https://www.eurofest.org.ua/izium-iaka-oblast-sertse-slobozhanshchyny-na-siverskomu-dintsi/'}]}
+];
+const LORE=[
+ {id:'a1',title:'Мандрівний філософ у Харкові: що ви знаєте про Сковороду?',min:4,date:'10 грудня 2026',tour:'t1',img:'img/monument.jpg',imgAlt:'Пам’ятник Григорію Сковороді в Харкові',imgCap:'Пам’ятник Григорію Сковороді в Харкові.',
+  lead:'Його називають українським Сократом: він мандрував Слобожанщиною, писав вірші й музику та вчив молодь. Харків був для нього не просто зупинкою на шляху. Спробуйте відповісти, що ви знаєте про його харківські сліди.',
+  body:'<p>Григорій Сковорода народився 3 грудня 1722 року в селі Чорнухи на Полтавщині, а помер 9 листопада 1794 року на хуторі Пан-Іванівка, нинішній Сковородинівці на Харківщині. Останні 25 років життя він провів на Слобожанщині. Його спосіб життя вважали сократівським, тому й прозвали «українським Сократом».</p><p>До Харкова він потрапив 1759 року й викладав у місцевому колегіумі. Жив у монастирських келіях і писав листи своєму учневі, а згодом другові Михайлу Ковалінському. На листах 1763 року стоїть помітка «Харків, місцевий».</p><p>Він завжди носив із собою сопілку, а до 300-річчя філософа у 2022 році його портрети з’явилися на стінах харківських будинків.</p>',
+  qs:['При якому харківському монастирі працював колегіум, де викладав Сковорода?','Яка споруда цього монастиря, збудована 1689 року, нагадує оборонну вежу?','Який харківський музей у 1920–1941 роках носив ім’я Сковороди?','У що вдягнений Сковорода на муралі на Римарській і що він тримає в руках?','Що відкопали з-під уламків у дворі університету імені Сковороди після ракетного удару?'],
+  fact:{q:'У останній день життя Сковорода підвівся з-за столу й заправив за пояс сопілку, яку завжди мав із собою.',src:'Укрінформ'},
+  srcs:[{t:'Укрінформ: «Григорій Сковорода. Діоген зі Слобожансини»',u:'https://www.ukrinform.ua/rubric-culture/3341547-grigorij-skovoroda-diogen-zi-slobozansini.html'},{t:'Радіо Свобода: Сковорода і Слобожанщина',u:'https://www.radiosvoboda.org/a/skovoroda-slobozhanshchyna-viyna/33195149.html'},{t:'Hryhorii Skovoroda (Wikipedia)',u:'https://en.wikipedia.com/wiki/Skovoroda'}]},
+ {id:'a2',title:'Грицько з Основи: загадки про автора «Марусі»',min:4,date:'10 грудня 2026',tour:'t2',img:'img/kvitka_full.jpg',imgAlt:'Портрет Григорія Квітки-Основ’яненка',imgCap:'Григорій Квітка-Основ’яненко. Літографія.',
+  lead:'Він підписувався Основ’яненком, хоча справжнє прізвище мав Квітка. У Харкові він був письменником, директором театру, меценатом і суддею. Чи багато ви знаєте про його харківські місця?',
+  body:'<p>Григорій Квітка народився 29 листопада 1778 року в слободі поблизу Харкова, яка нині є частиною міста. Свій псевдонім він взяв від її назви. Писати він почав досить пізно: спершу російською, потім українською.</p><p>У культурному житті Харкова він був однією з ключових постатей: брав участь у заснуванні театру й публічної бібліотеки, допомагав бідним дітям, а наприкінці життя очолював палату кримінального суду. Помер у Харкові 20 серпня 1843 року.</p><p>Найвідоміші твори Квітки — повість «Маруся» (1832) та комедії «Сватання на Гончарівці» й «Шельменко-денщик». Чимало історій для своїх сюжетів він почув від візника, який возив його на службу.</p>',
+  qs:['Яка слобода дала письменнику псевдонім Основ’яненко?','Яка нинішня площа в центрі Харкова колись називалася Ярмарковою і що на ній ставили для вистав?','У якому році за його ініціативи у Харкові з’явився театр і ким він у ньому став?','Яка вулиця в центрі Харкова названа його іменем і якої вона приблизно довжини?','Як звали візника, від якого письменник чув історії?','Куди з початкового місця перенесли надгробок письменника після Покровського собору?'],
+  fact:{q:'Пісню «Грицю, Грицю, до роботи» написав Квітка-Основ’яненко, і вона стала настільки відомою, що перетворилася на народну.',src:'osvita.ua'},
+  srcs:[{t:'Encyclopedia of Ukraine: Kvitka-Osnovianenko',u:'https://www.encyclopediaofukraine.com/pages%5CK%5CV%5CKvitka6OsnovianenkoHryhorii.htm'},{t:'Укрінформ: «Квітка-Основ’яненко. Оживлений любов’ю»',u:'https://www.ukrinform.ua/rubric-society/3075025-kvitkaosnovanenko-i-ozivlenij-lubovu.html'},{t:'osvita.ua: коротка біографія',u:'https://osvita.ua/school/biography/91019/'}]},
+ {id:'a3',title:'Харків — перша столиця: що збудували за п’ятнадцять років?',min:5,date:'10 грудня 2026',tour:'t3',img:'img/derzhprom_ploshcha.jpg',imgAlt:'Держпром на площі Свободи',imgCap:'Держпром на площі Свободи.',imgCls:'r169',imgW:'100%',
+  lead:'Від грудня 1919 до червня 1934 року Харків був столицею радянської України. Це менше п’ятнадцяти років, але саме за цей час тут виросли будівлі, які вражають і зараз. Чи впізнаєте ви їх?',
+  body:'<p>Харків отримав столичний статус у грудні 1919 року, після того як большовики не змогли втриматися в Києві. Місто швидко забудовували: прокладали вулиці, зводили нові райони, і саме тут найвиразніше проявився конструктивізм — стиль без зайвих прикрас, де форму визначає функція.</p><p>Рішення про повернення столиці до Києва ухвалили в січні 1934 року, а в червні того ж року вона остаточно переїхала. Не все встигли збудувати: так і не з’явився гігантський театр масового музичного дійства на 4 тисячі глядачів з рухомою стіною, яка мала відкривати сцену прямо на Сумську вулицю.</p><p>Дещо дійшло до наших днів, дещо добудували вже в іншому стилі, а дещо пережило війну й нові обстріли. Перевірте, що ви про це знаєте.</p>',
+  qs:['Скільки поверхів має Держпром і яка його висота?','Яка урядова установа УСРР працювала в Держпромі з 1928 до 1934 року?','Яка будівля на площі Свободи була збудована для проєктних і будівельних установ, а нині є головним корпусом університету Каразіна?','Яку будівлю на цій самій площі почали будувати 1929 року, але закінчили лише 1954-го?','Яку літеру нагадує форма будинку «Слово» і які письменники там жили?'],
+  fact:{q:'У 1930-х роках узимку для опалення Держпрому щодня спалювали до 25 тонн вугілля.',src:'Telegraf'},
+  srcs:[{t:'Derzhprom (Wikipedia)',u:'https://en.wikipedia.org/wiki/Derzhprom'},{t:'House of Projects (Wikipedia)',u:'https://en.wikipedia.org/wiki/House_of_Projects'},{t:'House of Cooperation (Wikipedia)',u:'https://en.wikipedia.org/wiki/House_of_Cooperation'},{t:'Slovo Building (Wikipedia)',u:'https://Www.Wikipedia.org/wiki/Slovo_Building'},{t:'Telegraf: як столиця «переїхала» з Харкова до Києва',u:'https://news.telegraf.com.ua/ukr/kiev/2025-06-24/5912842-minuv-vzhe-91-rik-yak-stolitsya-ukraini-pereikhala-z-kharkova-do-kieva-arkhivni-foto'},{t:'Telegraf: історія Держпрому',u:'https://news.telegraf.com.ua/ukr/obshhestvo/2025-11-28/5926725-tut-znayshli-kistki-mamontiv-ta-zastrelivsya-golova-uryadu-ursr-shcho-prikhovue-istoriya-naybilshogo-budinku-u-kharkovi'}]}
+];
+const state={tour:'t1',report:'i1',article:'a1',cat:'all',signup:null};
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ph=(cls,t='Фото')=>`<div class="media ${cls}" role="img" aria-label="Місце для фото">${t}</div>`;
+const badge=t=>t.free?'<span class="badge">Є місця</span>':'<span class="badge badge--no">Місць немає</span>';
+const dateBlock=t=>`<b>${t.d}</b><span>${t.m}</span>`;
+const tourCard=t=>`<article class="card"><div class="card-top"><div class="date">${dateBlock(t)}</div><div><p class="kicker">${t.type}</p><h3><a href="#tour" data-tour="${t.id}">${t.title}</a></h3>${badge(t)}</div></div><p class="small muted" style="margin-top:16px">${t.time} · ${t.meet} · ${t.dur}</p></article>`;
+const ideaCard=r=>`<article class="card" style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><span class="badge">Ідея</span><p class="kicker">${r.place}</p><h3><a href="#report" data-report="${r.id}" style="color:var(--ink);text-decoration:none">${r.title}</a></h3><p class="small muted">${r.teaser}</p></article>`;
+const loreLink=a=>`<a class="list-link" href="#article" data-article="${a.id}"><strong>${a.title}</strong><span class="small muted">${a.min} хв читання</span></a>`;
+const tourById=id=>TOURS.find(t=>t.id===id)||TOURS[0];
+
+const photo=(cls,src,alt)=>`<div class="media ${cls}" role="img" aria-label="${alt}" style="overflow:hidden;margin-bottom:8px"><img src="${src}" alt="${alt}" style="width:100%;height:100%;object-fit:cover;display:block"></div>`;
+function renderHome(){
+  const t=TOURS[0];
+  $('#home-title').textContent=t.title;
+  $('#home-lead').textContent=t.lead||'';
+  $('#home-date').innerHTML=dateBlock(t);
+  $('#home-details').innerHTML=`<dt>Початок</dt><dd>${t.time}</dd><dt>Збір</dt><dd>${t.meet}</dd><dt>Тривалість</dt><dd>${t.dur}</dd>`;
+  $('#home-hero-img').innerHTML=t.hero?photo('r43',t.hero,t.heroAlt):ph('r43','Фото: '+(t.heroAlt||'місце екскурсії'));
+}
+function renderStatic(){
+  renderHome();
+  $('#home-tours').innerHTML=TOURS.slice(0,3).map(tourCard).join('');
+  $('#home-reports').innerHTML=IDEAS.map(ideaCard).join('');
+  const GALLERY=[{src:'img/hryvnia.jpg',alt:'Григорій Сковорода на українських гривнях',cap:'Григорій Сковорода на українських гривнях'},{src:'img/krynytsia.jpg',alt:'Сковородинська криниця в Бабаях',cap:'Сковородинська криниця в Бабаях'},{src:'img/muzei_skovorody.jpg',alt:'Музей Григорія Сковороди в селі Сковородинівка Харківської області',cap:'Музей Григорія Сковороди в селі Сковородинівка Харківської області'},{src:'img/mohyla2.jpg',alt:'Могила Григорія Сковороди в Сковородинівці',cap:'Могила Григорія Сковороди в Сковородинівці'}];
+  $('#home-gallery').innerHTML=[0,1,2,3].map(i=>GALLERY[i]?`<figure>${photo('r43',GALLERY[i].src,GALLERY[i].alt)}<figcaption class="caption">${GALLERY[i].cap}</figcaption></figure>`:`<figure>${ph('r43')}<figcaption class="caption">Підпис до фото</figcaption></figure>`).join('');
+  $('#home-lore').innerHTML=LORE.map(loreLink).join('');
+  $$('.fact .q').forEach(q=>{if(q.textContent.startsWith('Тут буде')){q.textContent=LORE[0].fact.q;q.nextElementSibling.textContent='Джерело: '+LORE[0].fact.src}});
+  $('#reports-list').innerHTML=IDEAS.map(ideaCard).join('');
+  $('#lore-list').innerHTML=LORE.map(loreLink).join('');
+}
+function renderTours(){
+  const list=TOURS.filter(t=>state.cat==='all'||t.cat===state.cat);
+  $('#tours-list').innerHTML=list.length?list.map(tourCard).join(''):'<p class="muted">У цій категорії поки немає екскурсій.</p>';
+  $$('#filters .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===state.cat)));
+}
+function renderTour(){
+  const t=tourById(state.tour);
+  $('#tour-crumb').textContent=t.title;
+  $('#tour-kicker').textContent=t.type;
+  $('#tour-title').textContent=t.title;
+  $('#tour-date').innerHTML=dateBlock(t);
+  $('#tour-badge').innerHTML=badge(t);
+  $('#tour-details').innerHTML=`<dt>Початок</dt><dd>${t.time}</dd><dt>Збір</dt><dd>${t.meet}</dd><dt>Тривалість</dt><dd>${t.dur}</dd><dt>Вартість</dt><dd>${t.price}</dd><dt>Керівник</dt><dd>Юрій Тревел</dd>`;
+  $('#tour-lead').textContent=t.lead||'Вступ: про що екскурсія і для кого вона.';
+  $('#tour-hero').innerHTML=t.hero?photo('r169',t.hero,t.heroAlt):ph('r169','Фото: '+(t.heroAlt||'місце екскурсії'));
+  $('#tour-article').innerHTML=t.about||'<h2 style="margin-top:0">Що вас чекає</h2><p>Опис екскурсії з’явиться згодом.</p>';
+  $('#tour-stops').innerHTML=t.stops?`<h2 style="margin:0 0 16px;font-size:24px">Маршрут: ${t.stops.length} зупинок</h2><ol class="stops">`+t.stops.map((s,i)=>`<li class="card stop"><div class="stop-img">${s.imgs?s.imgs.map(i=>photo(i.cls,i.src,i.alt)).join(''):ph('r34','Фото: '+s.photo)}</div><div class="stack"><p class="kicker">Зупинка ${i+1}</p><h3>${s.title}</h3><p>${s.text}</p><p class="small muted">${s.where}</p></div></li>`).join('')+'</ol>':'';
+  const f=t.fact||{q:'Короткий перевірений факт про місце екскурсії.',src:'[назва джерела]'};
+  $('#tour-fact-q').textContent=f.q;
+  $('#tour-fact-src').textContent='Джерело: '+f.src;
+  const btn=$('#signup-btn');
+  btn.disabled=!t.free;
+  btn.textContent=t.free?'Записатися':'Місць немає';
+}
+function renderReport(){
+  const r=IDEAS.find(x=>x.id===state.report)||IDEAS[0];
+  $('#report-crumb').textContent=r.title;
+  $('#report-title').textContent=r.title;
+  $('#report-meta').textContent=r.place;
+  $('#idea-body').innerHTML=`<p class="lead" style="max-width:680px;margin:24px 0">${r.lead}</p><div class="article">${r.about}<h2>Питання, на які шукатимемо відповідь</h2><ul style="padding-left:24px;display:grid;gap:8px">${r.qs.map(q=>`<li>${q}</li>`).join('')}</ul></div><div class="card" style="margin:32px 0;max-width:680px;background:var(--bg2)"><p class="kicker" style="color:var(--ink)">Статус</p><p style="margin-top:8px">${r.note}</p><p style="margin-top:12px"><a class="btn" href="#tours">Заплановані екскурсії</a></p></div><div class="fact" style="margin:32px 0;max-width:680px"><p class="kicker">Чи знаєте ви?</p><p class="q">${r.fact.q}</p><p class="caption">Джерело: ${r.fact.src}</p></div><div class="card" style="max-width:680px;background:var(--bg2)"><p class="kicker" style="color:var(--ink)">Джерела</p>${r.srcs.map(s=>`<p class="small" style="margin-top:6px"><a href="${s.u}">${s.t}</a></p>`).join('')}</div>`;
+}
+function renderArticle(){
+  const a=LORE.find(x=>x.id===state.article)||LORE[0];
+  $('#article-title').textContent=a.title;
+  $('#article-meta').textContent='Автор: редакція сайту · '+a.date+' · '+a.min+' хв читання';
+  const t=tourById(a.tour);
+  const pic=a.img?`<figure style="margin:24px 0;max-width:${a.imgW||'300px'}">${photo(a.imgCls||'r34',a.img,a.imgAlt)}<figcaption class="caption">${a.imgCap}</figcaption></figure>`:`<figure style="margin:24px 0">${ph('r169','Ілюстрація: '+a.imgAlt)}<figcaption class="caption">Ілюстрація з’явиться згодом.</figcaption></figure>`;
+  $('#article-body').innerHTML=`<p class="lead" style="margin-bottom:24px">${a.lead}</p>${a.body}${pic}<h2>Перевірте себе</h2><p>Спробуйте відповісти, не шукаючи в інтернеті:</p><ol class="quiz">${a.qs.map(q=>`<li>${q}</li>`).join('')}</ol><div class="card" style="margin:24px 0"><p><b>Де перевірити відповіді.</b> Правильні відповіді ви почуєте й побачите на екскурсії «${t.title}»: ${t.d} ${t.m} о ${t.time}, збір ${t.meet}.</p><p style="margin-top:12px"><a class="btn" href="#tour" data-tour="${t.id}">Про екскурсію і запис</a></p></div><div class="fact" style="margin:32px 0"><p class="kicker">Чи знаєте ви?</p><p class="q">${a.fact.q}</p><p class="caption">Джерело: ${a.fact.src}</p></div>`;
+  $('#article-src').innerHTML=a.srcs.map(s=>`<p style="margin-top:6px"><a href="${s.u}">${s.t}</a></p>`).join('');
+  $('#article-more').innerHTML=LORE.filter(x=>x.id!==a.id).map(loreLink).join('');
+}
+function renderConfirm(){
+  const s=state.signup;
+  if(!s){location.hash='tours';return false}
+  const t=tourById(s.tour);
+  $('#c-date').innerHTML=dateBlock(t);
+  $('#c-title').textContent=t.title;
+  const dl=$('#c-details');dl.innerHTML='';
+  [['Початок',t.time],['Збір',t.meet],['На ім’я',s.name],['Учасників',s.count]].forEach(([k,v])=>{
+    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);
+  });
+  return true;
+}
+
+const NAV={tours:'tours',tour:'tours',confirm:'tours',reports:'reports',report:'reports',lore:'lore',article:'lore'};
+const TITLES={home:'home-title',tours:'tours-title',tour:'tour-title',confirm:'confirm-title',reports:'reports-title',report:'report-title',lore:'lore-title',article:'article-title'};
+let first=true;
+function route(){
+  let v=(location.hash.slice(1)||'home');
+  let jump=false;
+  if(!document.querySelector(`[data-view="${v}"]`)){ if(v==='gallery'){v='home';jump=true} else v='home'; }
+  if(v==='tours')renderTours();
+  if(v==='tour')renderTour();
+  if(v==='report')renderReport();
+  if(v==='article')renderArticle();
+  if(v==='confirm'&&!renderConfirm())return;
+  $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  $$('.nav a').forEach(a=>{
+    if(a.dataset.nav===NAV[v]&&a.dataset.nav!=='gallery')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  if(!first){window.scrollTo(0,0);const h=document.getElementById(TITLES[v]);if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+  first=false;
+  if(jump){const g=$('#home-gallery');if(g&&g.parentNode)g.parentNode.scrollIntoView()}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a){
+    if(a.dataset.tour)state.tour=a.dataset.tour;
+    if(a.dataset.report)state.report=a.dataset.report;
+    if(a.dataset.article)state.article=a.dataset.article;
+    if(a.getAttribute('href')==='#'+(location.hash.slice(1)||'home')){e.preventDefault();route()}
+  }
+  const chip=e.target.closest('#filters .chip');
+  if(chip){state.cat=chip.dataset.cat;renderTours()}
+  const cp=e.target.closest('[data-copy]');
+  if(cp){
+    const txt=cp.dataset.copy;
+    const done=()=>{cp.textContent='Скопійовано'};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(cp.parentNode);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Виділено'};
+    try{navigator.clipboard.writeText(txt).then(done,fallback)}catch(_){fallback()}
+  }
+});
+window.addEventListener('hashchange',route);
+
+/* signup */
+const form=$('#signup');
+function setErr(id,msg){
+  const el=$('#e-'+id),inp=$('#f-'+id);
+  el.hidden=!msg;el.textContent=msg||'';
+  if(msg){inp.setAttribute('aria-invalid','true');inp.setAttribute('aria-describedby','e-'+id)}else{inp.removeAttribute('aria-invalid');inp.removeAttribute('aria-describedby')}
+  return !msg;
+}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('#f-name').value.trim(),phone=$('#f-phone').value.trim(),count=parseInt($('#f-count').value,10);
+  const ok=[
+    setErr('name',name?'':'Вкажіть ім’я'),
+    setErr('phone',/^[+\d][\d\s()\-]{6,}$/.test(phone)?'':'Вкажіть телефон, наприклад +380 00 000 00 00'),
+    setErr('count',count>=1&&count<=30?'':'Вкажіть число від 1 до 30')
+  ].every(Boolean);
+  if(!ok){const bad=$('[aria-invalid="true"]',form);if(bad)bad.focus();return}
+  state.signup={tour:state.tour,name,count};
+  form.reset();$('#f-count').value=1;
+  location.hash='confirm';
+});
+
+/* theme */
+const root=document.documentElement;
+function sysDark(){return matchMedia('(prefers-color-scheme: dark)').matches}
+$('#theme').addEventListener('click',()=>{
+  const cur=root.dataset.theme||(sysDark()?'dark':'light');
+  root.dataset.theme=cur==='dark'?'light':'dark';
+});
+
+renderStatic();
+route();
+</script>
+
 </body>
 </html>
